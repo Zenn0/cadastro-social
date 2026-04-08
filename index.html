@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro Social — Prefeitura de Santa Maria de Jetibá</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-icon">🏛️</div>
+      <div>
+        <h1>Cadastro Social</h1>
+        <span></span>
+      </div>
+    </div>
+    <span class="header-badge">Anexo V</span>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <h2>Cadastro Socioeconômico</h2>
+    <p>Estudo de Viabilidade de Regularização Fundiária — Preencha todas as seções abaixo com atenção.</p>
+
+    <div class="tab-nav" id="tab-nav"></div>
+  </div>
+</section>
+
+<!-- ===== BARRA DE PROGRESSO ===== -->
+<div class="progress-bar" id="progress-bar" style="padding-top: 1.5rem;"></div>
+
+<!-- ===== CONTEÚDO PRINCIPAL ===== -->
+<main class="main-content">
+  <div id="form-wrapper">
+    <form id="main-form" onsubmit="submitForm(event)" novalidate>
+
+      <!-- ========================================
+           SEÇÃO 1 — BENEFICIÁRIO
+           ======================================== -->
+      <section class="form-section active" id="section-beneficiario">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div>
+            <div class="section-title">Identificação do Beneficiário</div>
+            <div class="section-desc">Dados pessoais e documentos do titular</div>
+          </div>
+        </div>
+        <div class="section-body">
+
+          <div class="grid col-1">
+            <div class="field">
+              <label>1.1 Nome completo <span class="req">*</span></label>
+              <input type="text" name="nome" placeholder="Nome completo" required />
+              <span class="error-msg">Campo obrigatório</span>
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>1.2 CPF <span class="req">*</span></label>
+              <input type="text" name="cpf" placeholder="000.000.000-00" data-mask="999.999.999-99" maxlength="14" required />
+              <span class="error-msg">Campo obrigatório</span>
+            </div>
+            <div class="field">
+              <label>1.3 RG</label>
+              <input type="text" name="rg" placeholder="Número do RG" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>1.4 Título de eleitor</label>
+              <input type="text" name="titulo_eleitor" placeholder="Número do título" />
+            </div>
+            <div class="field">
+              <label>1.5 Cadastro de reservista</label>
+              <input type="text" name="reservista" placeholder="Número" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>1.4 Naturalidade</label>
+              <input type="text" name="naturalidade" placeholder="Cidade / UF" />
+            </div>
+            <div class="field">
+              <label>1.5 Profissão</label>
+              <input type="text" name="profissao" placeholder="Profissão" />
+            </div>
+          </div>
+
+          <div class="grid col-3">
+            <div class="field">
+              <label>1.6 Telefone</label>
+              <input type="text" name="telefone" placeholder="(27) 99999-9999" data-mask="(99) 99999-9999" maxlength="15" />
+            </div>
+            <div class="field">
+              <label>1.7 Data de nascimento</label>
+              <input type="date" name="nascimento" />
+            </div>
+            <div class="field">
+              <label>2.9 E-mail</label>
+              <input type="email" name="email" placeholder="email@exemplo.com" />
+            </div>
+          </div>
+
+          <div class="grid col-3">
+            <div class="field">
+              <label>1.13 Escolaridade</label>
+              <select name="escolaridade">
+                <option value="">Selecione</option>
+                <option>Não alfabetizado</option>
+                <option>Fundamental incompleto</option>
+                <option>Fundamental completo</option>
+                <option>Médio incompleto</option>
+                <option>Médio completo</option>
+                <option>Superior incompleto</option>
+                <option>Superior completo</option>
+                <option>Pós-graduação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>1.18 Valor da renda</label>
+              <input type="text" name="renda" placeholder="R$ 0,00" />
+            </div>
+            <div class="field">
+              <label>1.22 Titular do IPTU</label>
+              <input type="text" name="titular_iptu" placeholder="Nome do titular" />
+            </div>
+          </div>
+
+          <div class="grid col-4">
+            <div class="field">
+              <label>1.14 Iletrado</label>
+              <div class="radio-group">
+                <label><input type="radio" name="iletrado" value="sim" /> Sim</label>
+                <label><input type="radio" name="iletrado" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>1.15 Sabe assinar o nome</label>
+              <div class="radio-group">
+                <label><input type="radio" name="assinar" value="sim" /> Sim</label>
+                <label><input type="radio" name="assinar" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>1.16 Trabalha atualmente</label>
+              <div class="radio-group">
+                <label><input type="radio" name="trabalha" value="sim" /> Sim</label>
+                <label><input type="radio" name="trabalha" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>1.21 IPTU</label>
+              <div class="radio-group">
+                <label><input type="radio" name="iptu" value="sim" /> Sim</label>
+                <label><input type="radio" name="iptu" value="nao" /> Não</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>1.17 CTPS assinada</label>
+              <div class="radio-group">
+                <label><input type="radio" name="ctps" value="sim" /> Sim</label>
+                <label><input type="radio" name="ctps" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>1.17 CTPS — Número</label>
+              <input type="text" name="ctps_num" placeholder="Número da CTPS" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>1.23 Nº de inscrição</label>
+              <input type="text" name="inscricao" />
+            </div>
+            <div class="field">
+              <label>1.24 Estado civil</label>
+              <select name="estado_civil">
+                <option value="">Selecione</option>
+                <option>Solteiro(a)</option>
+                <option>Casado(a)</option>
+                <option>Divorciado(a)</option>
+                <option>Separado(a)</option>
+                <option>Viúvo(a)</option>
+                <option>União estável</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================
+           SEÇÃO 2 — CÔNJUGE
+           ======================================== -->
+      <section class="form-section" id="section-conjuge">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div>
+            <div class="section-title">Dados do Cônjuge</div>
+            <div class="section-desc">Preencha se houver cônjuge ou companheiro(a)</div>
+          </div>
+        </div>
+        <div class="section-body">
+
+          <div class="grid col-1">
+            <div class="field">
+              <label>2.1 Nome completo</label>
+              <input type="text" name="conjuge_nome" placeholder="Nome completo do cônjuge" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>2.2 CPF</label>
+              <input type="text" name="conjuge_cpf" placeholder="000.000.000-00" data-mask="999.999.999-99" maxlength="14" />
+            </div>
+            <div class="field">
+              <label>2.3 RG</label>
+              <input type="text" name="conjuge_rg" placeholder="Número do RG" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>2.15 Título de eleitor</label>
+              <input type="text" name="conjuge_titulo" />
+            </div>
+            <div class="field">
+              <label>2.16 Cadastro de reservista</label>
+              <input type="text" name="conjuge_reservista" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>2.4 Naturalidade</label>
+              <input type="text" name="conjuge_naturalidade" />
+            </div>
+            <div class="field">
+              <label>2.5 Profissão</label>
+              <input type="text" name="conjuge_profissao" />
+            </div>
+          </div>
+
+          <div class="grid col-3">
+            <div class="field">
+              <label>2.6 Telefone</label>
+              <input type="text" name="conjuge_tel" placeholder="(27) 99999-9999" data-mask="(99) 99999-9999" maxlength="15" />
+            </div>
+            <div class="field">
+              <label>2.7 Data de nascimento</label>
+              <input type="date" name="conjuge_nasc" />
+            </div>
+            <div class="field">
+              <label>2.9 E-mail</label>
+              <input type="email" name="conjuge_email" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>2.8 Escolaridade</label>
+              <select name="conjuge_escolaridade">
+                <option value="">Selecione</option>
+                <option>Não alfabetizado</option>
+                <option>Fundamental incompleto</option>
+                <option>Fundamental completo</option>
+                <option>Médio incompleto</option>
+                <option>Médio completo</option>
+                <option>Superior incompleto</option>
+                <option>Superior completo</option>
+                <option>Pós-graduação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>2.14 Valor da renda</label>
+              <input type="text" name="conjuge_renda" placeholder="R$ 0,00" />
+            </div>
+          </div>
+
+          <div class="grid col-4">
+            <div class="field">
+              <label>2.10 Iletrado</label>
+              <div class="radio-group">
+                <label><input type="radio" name="c_iletrado" value="sim" /> Sim</label>
+                <label><input type="radio" name="c_iletrado" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>2.11 Sabe assinar</label>
+              <div class="radio-group">
+                <label><input type="radio" name="c_assinar" value="sim" /> Sim</label>
+                <label><input type="radio" name="c_assinar" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>2.12 Trabalha atualmente</label>
+              <div class="radio-group">
+                <label><input type="radio" name="c_trabalha" value="sim" /> Sim</label>
+                <label><input type="radio" name="c_trabalha" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>2.13 CTPS assinada</label>
+              <div class="radio-group">
+                <label><input type="radio" name="c_ctps" value="sim" /> Sim</label>
+                <label><input type="radio" name="c_ctps" value="nao" /> Não</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid col-1">
+            <div class="field">
+              <label>2.13 CTPS — Número</label>
+              <input type="text" name="c_ctps_num" placeholder="Número da CTPS" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================
+           SEÇÃO 3A — ENDEREÇO RESIDENCIAL
+           ======================================== -->
+      <section class="form-section" id="section-endereco">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div>
+            <div class="section-title">Endereço Residencial</div>
+            <div class="section-desc">Endereço atual de moradia do beneficiário</div>
+          </div>
+        </div>
+        <div class="section-body">
+
+          <div class="grid col-1">
+            <div class="field">
+              <label>Endereço <span class="req">*</span></label>
+              <input type="text" name="endereco" placeholder="Rua, Avenida, Viela..." required />
+              <span class="error-msg">Campo obrigatório</span>
+            </div>
+          </div>
+
+          <div class="grid col-4">
+            <div class="field">
+              <label>3.3 Número</label>
+              <input type="text" name="end_num" placeholder="Nº" />
+            </div>
+            <div class="field">
+              <label>1.9 Bairro</label>
+              <input type="text" name="bairro" />
+            </div>
+            <div class="field">
+              <label>Município</label>
+              <input type="text" name="municipio" placeholder="Santa Maria de Jetibá" />
+            </div>
+            <div class="field">
+              <label>1.10 CEP</label>
+              <input type="text" name="cep" placeholder="00000-000" data-mask="99999-999" maxlength="9" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================
+           SEÇÃO 3B — IMÓVEL A SER REGULARIZADO
+           ======================================== -->
+      <section class="form-section" id="section-imovel">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div>
+            <div class="section-title">Identificação do Imóvel a ser Regularizado</div>
+            <div class="section-desc">Localização e dados cadastrais do imóvel</div>
+          </div>
+        </div>
+        <div class="section-body">
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>3.1 Quadra</label>
+              <input type="text" name="quadra" />
+            </div>
+            <div class="field">
+              <label>3.2 Lote</label>
+              <input type="text" name="lote" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>2.10 Mesmo endereço residencial?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="mesmo_end" value="sim" /> Sim</label>
+              <label><input type="radio" name="mesmo_end" value="nao" /> Não</label>
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>3.5 Outro endereço</label>
+              <input type="text" name="imovel_end" placeholder="Endereço do imóvel" />
+            </div>
+            <div class="field">
+              <label>3.3 Número</label>
+              <input type="text" name="imovel_num" />
+            </div>
+          </div>
+
+          <div class="grid col-1">
+            <div class="field">
+              <label>3.6 Bairro</label>
+              <input type="text" name="imovel_bairro" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================
+           SEÇÃO 4 — CONDIÇÕES DE MORADIA
+           ======================================== -->
+      <section class="form-section" id="section-condicoes">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <div>
+            <div class="section-title">Condições de Moradia</div>
+            <div class="section-desc">Situação física, infraestrutura e documentação do imóvel</div>
+          </div>
+        </div>
+        <div class="section-body">
+
+          <p class="sub-title">Situação física e estrutura</p>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.1 Situação física do imóvel</label>
+            <div class="check-group">
+              <label><input type="checkbox" name="sit_risco" /> Área de risco</label>
+              <label><input type="checkbox" name="sit_situacao" /> Situação de risco</label>
+              <label><input type="checkbox" name="sit_adequado" /> Adequado para habitação</label>
+              <label><input type="checkbox" name="sit_lote" /> Lote irregular</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.2 Edificação</label>
+            <div class="check-group with-other">
+              <label><input type="checkbox" name="edif_alv" /> Alvenaria</label>
+              <label><input type="checkbox" name="edif_mad" /> Madeira</label>
+              <label><input type="checkbox" name="edif_mis" /> Mista</label>
+              <label><input type="checkbox" name="edif_out" /> Outros:</label>
+              <input type="text" name="edif_outros" placeholder="Especifique" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.3 Residência</label>
+            <div class="check-group with-other">
+              <label><input type="checkbox" name="res_prop" /> Própria</label>
+              <label><input type="checkbox" name="res_doa" /> Doada</label>
+              <label><input type="checkbox" name="res_usu" /> Usufruto</label>
+              <label><input type="checkbox" name="res_out" /> Outros:</label>
+              <input type="text" name="res_outros" placeholder="Especifique" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.4 Nº de cômodos</label>
+            <div class="radio-group">
+              <label><input type="radio" name="comodos" value="01" /> 01</label>
+              <label><input type="radio" name="comodos" value="02" /> 02</label>
+              <label><input type="radio" name="comodos" value="03" /> 03</label>
+              <label><input type="radio" name="comodos" value="04" /> 04</label>
+              <label><input type="radio" name="comodos" value="05" /> 05</label>
+              <label><input type="radio" name="comodos" value="acima" /> Acima de 05</label>
+            </div>
+          </div>
+
+          <p class="sub-title">Infraestrutura e saneamento</p>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.5 Banheiro</label>
+            <div class="radio-group">
+              <label><input type="radio" name="banheiro" value="interno" /> Interno</label>
+              <label><input type="radio" name="banheiro" value="externo" /> Externo</label>
+              <label><input type="radio" name="banheiro" value="coletivo" /> Coletivo</label>
+              <label><input type="radio" name="banheiro" value="inexistente" /> Inexistente</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.6 Destino dos dejetos</label>
+            <div class="check-group">
+              <label><input type="checkbox" name="dej_rede" /> Rede de esgoto</label>
+              <label><input type="checkbox" name="dej_fossa" /> Fossa</label>
+              <label><input type="checkbox" name="dej_vala" /> Vala</label>
+              <label><input type="checkbox" name="dej_rio" /> Rio</label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.7 Destino do lixo</label>
+            <div class="radio-group">
+              <label><input type="radio" name="lixo" value="coletado" /> Coletado</label>
+              <label><input type="radio" name="lixo" value="queimado" /> Queimado</label>
+              <label><input type="radio" name="lixo" value="meio_amb" /> Jogado no meio ambiente</label>
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>4.8 Energia elétrica</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="ee_rel" /> Relógio</label>
+                <label><input type="checkbox" name="ee_clan" /> Clandestina</label>
+                <label><input type="checkbox" name="ee_inex" /> Inexistente</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>4.9 Pavimentação</label>
+              <div class="radio-group">
+                <label><input type="radio" name="pavimentacao" value="sim" /> Sim</label>
+                <label><input type="radio" name="pavimentacao" value="nao" /> Não</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem; margin-top: 1rem;">
+            <label>4.10 Abastecimento de água</label>
+            <div class="check-group">
+              <label><input type="checkbox" name="agua_enc" /> Encanada</label>
+              <label><input type="checkbox" name="agua_poco" /> Poço artesiano</label>
+              <label><input type="checkbox" name="agua_clan" /> Clandestina</label>
+              <label><input type="checkbox" name="agua_inex" /> Inexistente</label>
+            </div>
+          </div>
+
+          <p class="sub-title">Documentação e domínio</p>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>4.11 Situação do terreno</label>
+            <div class="check-group">
+              <label><input type="checkbox" name="ter_rec" /> Recibo</label>
+              <label><input type="checkbox" name="ter_esc" /> Escritura</label>
+              <label><input type="checkbox" name="ter_con" /> Contrato</label>
+              <label><input type="checkbox" name="ter_sem" /> Sem documentação</label>
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>4.12 Tempo que reside no local</label>
+              <input type="text" name="tempo_reside" placeholder="Ex: 5 anos" />
+            </div>
+            <div class="field">
+              <label>4.14 Utilidade do imóvel</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="util_res" /> Residencial</label>
+                <label><input type="checkbox" name="util_com" /> Comercial</label>
+                <label><input type="checkbox" name="util_mis" /> Misto</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem; margin-top: 1rem;">
+            <label>4.16 Documentação entregue do lote/imóvel</label>
+            <div class="check-group with-other">
+              <label><input type="checkbox" name="doc_rec" /> Recibo</label>
+              <label><input type="checkbox" name="doc_esc" /> Escritura</label>
+              <label><input type="checkbox" name="doc_con" /> Contrato</label>
+              <label><input type="checkbox" name="doc_doa" /> Doação</label>
+              <label><input type="checkbox" name="doc_sem" /> Sem documentação</label>
+              <label><input type="checkbox" name="doc_out" /> Outros:</label>
+              <input type="text" name="doc_outros" placeholder="Especifique" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>4.17 Domínio</label>
+            <div class="radio-group">
+              <label><input type="radio" name="dominio" value="uniao" /> União</label>
+              <label><input type="radio" name="dominio" value="municipio" /> Município</label>
+              <label><input type="radio" name="dominio" value="uniao_mun" /> União e Município</label>
+              <label><input type="radio" name="dominio" value="particular" /> Particular</label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================
+           SEÇÃO 5 — INFORMAÇÕES COMPLEMENTARES
+           ======================================== -->
+      <section class="form-section" id="section-complementares">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <div>
+            <div class="section-title">Informações Complementares</div>
+            <div class="section-desc">Composição familiar, renda e programas sociais</div>
+          </div>
+        </div>
+        <div class="section-body">
+
+          <p class="sub-title">Composição familiar</p>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>5.1 Nº de pessoas que residem no domicílio</label>
+              <input type="number" name="qtd_residentes" min="0" placeholder="0" />
+            </div>
+            <div class="field">
+              <label>5.4 Nº total de filhos</label>
+              <input type="number" name="qtd_filhos" min="0" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>5.2 Nº de pessoas que trabalham no domicílio</label>
+              <input type="number" name="qtd_trabalham" min="0" placeholder="0" />
+            </div>
+            <div class="field">
+              <label>5.3 Nº de pessoas que estudam no domicílio</label>
+              <input type="number" name="qtd_estudam" min="0" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>5.5 Quantas famílias vivem no domicílio</label>
+              <input type="number" name="qtd_familias" min="0" placeholder="0" />
+            </div>
+            <div class="field">
+              <label>5.6 Renda familiar total</label>
+              <input type="text" name="renda_familiar" placeholder="R$ 0,00" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>5.7 Deficientes físicos</label>
+              <div class="radio-group">
+                <label><input type="radio" name="deficiente" value="sim" /> Sim</label>
+                <label><input type="radio" name="deficiente" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>5.8 Qual o tipo</label>
+              <input type="text" name="deficiente_tipo" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 1rem;">
+            <label>5.9 Idosos</label>
+            <div class="radio-group">
+              <label><input type="radio" name="idosos" value="sim" /> Sim</label>
+              <label><input type="radio" name="idosos" value="nao" /> Não</label>
+            </div>
+          </div>
+
+          <p class="sub-title">Programas sociais e benefícios</p>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>4.10 Participa de programa social</label>
+              <div class="radio-group">
+                <label><input type="radio" name="prog_social" value="sim" /> Sim</label>
+                <label><input type="radio" name="prog_social" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>4.11 Qual</label>
+              <input type="text" name="prog_social_qual" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>4.12 Remunerado</label>
+              <div class="radio-group">
+                <label><input type="radio" name="remunerado" value="sim" /> Sim</label>
+                <label><input type="radio" name="remunerado" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>4.13 Caso sim, qual valor</label>
+              <input type="text" name="remunerado_valor" placeholder="R$ 0,00" />
+            </div>
+          </div>
+
+          <div class="grid col-3">
+            <div class="field">
+              <label>4.14 Recebe algum benefício</label>
+              <div class="radio-group">
+                <label><input type="radio" name="beneficio" value="sim" /> Sim</label>
+                <label><input type="radio" name="beneficio" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>4.15 Qual</label>
+              <input type="text" name="beneficio_qual" />
+            </div>
+            <div class="field">
+              <label>4.16 Valor</label>
+              <input type="text" name="beneficio_valor" placeholder="R$ 0,00" />
+            </div>
+          </div>
+
+          <div class="grid col-2">
+            <div class="field">
+              <label>4.17 Inscrito em programa habitacional</label>
+              <div class="radio-group">
+                <label><input type="radio" name="prog_hab" value="sim" /> Sim</label>
+                <label><input type="radio" name="prog_hab" value="nao" /> Não</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>4.18 Caso sim, qual</label>
+              <input type="text" name="prog_hab_qual" />
+            </div>
+          </div>
+
+          <div class="grid col-1" style="margin-top: 0.5rem;">
+            <div class="field">
+              <label>Observações</label>
+              <textarea name="observacoes" placeholder="Observações adicionais..."></textarea>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================
+           RODAPÉ — DATA E ASSINATURAS
+           ======================================== -->
+      <div class="form-footer" id="form-footer" style="display:none;">
+
+        <p class="date-line">
+          Santa Maria de Jetibá/ES,
+          <input type="text" name="data_dia" placeholder="dia" maxlength="2" />
+          de
+          <input type="text" name="data_mes" placeholder="mês" maxlength="20" style="width:100px" />
+          de
+          <input type="text" name="data_ano" placeholder="ano" maxlength="4" />.
+        </p>
+
+        <div class="sig-grid">
+          <div class="sig-block">
+            <div style="height: 48px;"></div>
+            <div class="sig-line">Responsável pelo preenchimento</div>
+          </div>
+          <div class="sig-block">
+            <div style="height: 48px;"></div>
+            <div class="sig-line">Assinatura do beneficiário</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================
+           BOTÕES DE NAVEGAÇÃO
+           ======================================== -->
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" id="btn-prev" onclick="prevStep()" style="visibility:hidden;">
+          ← Anterior
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-next" onclick="nextStep()">
+          Próxima etapa →
+        </button>
+        <button type="submit" class="btn btn-submit" id="btn-submit" style="display:none;">
+          ✓ Enviar cadastro
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- TELA DE SUCESSO -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✓</div>
+    <h2>Cadastro enviado!</h2>
+    <p>Seu cadastro foi recebido com sucesso.<br>Em breve a prefeitura entrará em contato.</p>
+    <br>
+    <button class="btn btn-secondary" onclick="location.reload()">Novo cadastro</button>
+  </div>
+
+</main>
+
+<script src="js/script.js"></script>
+
+<script>
+  // Mostrar rodapé apenas na última aba
+  const originalShow = showStep;
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new MutationObserver(() => {
+      const footer = document.getElementById('form-footer');
+      const lastSection = document.getElementById('section-complementares');
+      if (footer && lastSection) {
+        footer.style.display = lastSection.classList.contains('active') ? 'block' : 'none';
+      }
+    });
+    document.querySelectorAll('.form-section').forEach(s => {
+      observer.observe(s, { attributes: true, attributeFilter: ['class'] });
+    });
+  });
+</script>
+
+</body>
+</html>
